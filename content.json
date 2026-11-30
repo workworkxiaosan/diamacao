@@ -1615,6 +1615,35 @@
   ],
   "policies": [
     {
+      "date": "2026-11-26",
+      "region": "national",
+      "issuer": {
+        "zh-TW": "商務部等八部門",
+        "zh-CN": "商务部等八部门",
+        "en": "MOFCOM and seven other departments",
+        "pt": "MOFCOM e outros sete departamentos",
+        "fr": "MOFCOM et sept autres départements",
+        "es": "MOFCOM y otros siete departamentos"
+      },
+      "title": {
+        "zh-TW": "商務部等八部門印發《服務貿易發展「十五五」規劃》 推動人工智能等服務出海",
+        "zh-CN": "商务部等八部门印发《服务贸易发展“十五五”规划》 推动人工智能等服务出海",
+        "en": "MOFCOM and Seven Other Departments Issue 15th Five-Year Plan for Trade in Services, Promoting AI Services Going Global",
+        "pt": "MOFCOM e Outros Sete Departamentos Publicam o 15.º Plano Quinquenal para o Comércio de Serviços, Promovendo a Internacionalização dos Serviços de IA",
+        "fr": "Le MOFCOM et sept autres départements publient le 15e Plan quinquennal pour le commerce des services, promouvant l'internationalisation des services d'IA",
+        "es": "El MOFCOM y otros siete departamentos publican el 15.º Plan Quinquenal para el Comercio de Servicios, impulsando la internacionalización de los servicios de IA"
+      },
+      "summary": {
+        "zh-TW": "規劃提出穩妥有序推動雲計算、大模型等人工智能相關服務出海，培育人工智能領域服務貿易新業態，並圍繞數字貿易、服務開放與國際合作作出部署，為科技企業以服務貿易形式拓展海外市場提供國家層面指引。（商服貿發〔2026〕212號）",
+        "zh-CN": "规划提出稳妥有序推动云计算、大模型等人工智能相关服务出海，培育人工智能领域服务贸易新业态，并围绕数字贸易、服务开放与国际合作作出部署，为科技企业以服务贸易形式拓展海外市场提供国家层面指引。（商服贸发〔2026〕212号）",
+        "en": "The Plan calls for steadily promoting the overseas expansion of AI-related services such as cloud computing and large models, fostering new forms of AI trade in services, and sets out measures on digital trade, services opening-up and international cooperation — providing national-level guidance for technology enterprises expanding overseas through trade in services. (Shang Fu Mao Fa [2026] No. 212)",
+        "pt": "O Plano propõe promover de forma ordenada a internacionalização de serviços relacionados com inteligência artificial, como computação em nuvem e grandes modelos, fomentando novas formas de comércio de serviços de IA, e apresenta medidas sobre comércio digital, abertura de serviços e cooperação internacional — orientação a nível nacional para as empresas tecnológicas expandirem para os mercados externos através do comércio de serviços. (Shang Fu Mao Fa [2026] n.º 212)",
+        "fr": "Le Plan prévoit de promouvoir de manière ordonnée l'internationalisation des services liés à l'intelligence artificielle, tels que le cloud computing et les grands modèles, de développer de nouvelles formes de commerce de services d'IA, et définit des mesures sur le commerce numérique, l'ouverture des services et la coopération internationale — un cadre national pour les entreprises technologiques s'internationalisant via le commerce des services. (Shang Fu Mao Fa [2026] n° 212)",
+        "es": "El Plan propone impulsar ordenadamente la internacionalización de servicios relacionados con la inteligencia artificial, como la computación en la nube y los grandes modelos, fomentando nuevas formas de comercio de servicios de IA, y establece medidas sobre comercio digital, apertura de servicios y cooperación internacional — una guía a nivel nacional para que las empresas tecnológicas se expandan a los mercados exteriores mediante el comercio de servicios. (Shang Fu Mao Fa [2026] n.º 212)"
+      },
+      "url": "https://www.mofcom.gov.cn/zwgk/zcfb/art/2026/art_48dd1ca5a38f43bf944c2ba1b2bc522b.html"
+    },
+    {
       "date": "2026-10-22",
       "region": "national",
       "issuer": {
