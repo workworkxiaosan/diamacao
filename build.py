@@ -134,7 +134,7 @@ def footer(lang, pre=''):
     ft = I18N[lang]['footer']
     logo = pre + asset('img/logo-mark.png', lang)
     hp = lambda p: pre + page_href(p, lang, lang)
-    social = ''.join(f'<a href="{C["social"][s]}" aria-label="{label}">{icon(s)}</a>' for s, label in SOCIAL)
+    social = ''.join(f'<a href="{C["social"][s]}" aria-label="{label}">{icon(s)}</a>' for s, label in SOCIAL if C['social'].get(s, '#') != '#')
     return f'''<footer class="site-footer">
   <div class="container-institutional section-spacing">
     <div class="footer-grid">
@@ -660,8 +660,17 @@ def render_partners(lang):
             logo_html = (f'<div class="partner-logo">'
                          f'<img src="{asset(f"img/partners/partner{i}.webp", lang)}" alt="{esc(p["name"][lang])}" loading="lazy">'
                          f'</div>')
-        cards += f'''
-      <a class="institutional-card partner-card reveal" href="{p['href']}"{' target="_blank" rel="noopener"' if p['href'] != '#' else ''} style="display:flex;">
+        # 無官網的夥伴（href='#'）渲染為純展示卡片，避免死鏈
+        if p['href'] == '#':
+            cards += f'''
+      <div class="institutional-card partner-card reveal" style="display:flex;">
+        {logo_html}
+        <h3>{esc(p['name'][lang])}</h3>
+        <p class="pdesc">{esc(p['desc'][lang])}</p>
+      </div>'''
+        else:
+            cards += f'''
+      <a class="institutional-card partner-card reveal" href="{p['href']}" target="_blank" rel="noopener" style="display:flex;">
         {logo_html}
         <h3>{esc(p['name'][lang])}</h3>
         <p class="pdesc">{esc(p['desc'][lang])}</p>
@@ -677,9 +686,13 @@ def render_partners(lang):
 # ---------------- 聯繫我們 ----------------
 def render_contact(lang):
     ct = I18N[lang]['contact']
-    social = ''.join(f'<a href="{C["social"][s]}" aria-label="{label}">{icon(s)}</a>' for s, label in SOCIAL)
+    social = ''.join(f'<a href="{C["social"][s]}" aria-label="{label}">{icon(s)}</a>' for s, label in SOCIAL if C['social'].get(s, '#') != '#')
     inquiry_opts = ''.join(f'<option value="{k}">{esc(v)}</option>' for k, v in ct['inquiryTypes'].items())
     err_req, err_email, submitting = esc(ct['errorRequired']), esc(ct['errorEmail']), esc(ct['submitting'])
+    follow_block = ''
+    if social:
+        follow_block = ('<span style="font-weight:500;color:hsl(var(--muted-foreground));display:block;margin-bottom:.75rem;">'
+                        + esc(ct['followUs']) + '</span><div class="social-row">' + social + '</div>')
     body = page_hero(lang, 'contact') + f'''
 <section class="section-spacing">
   <div class="container-institutional">
@@ -696,8 +709,7 @@ def render_contact(lang):
             <a href="mailto:{C['email']}">{C['email']}</a>
           </div>
           <div class="info-row">
-            <span style="font-weight:500;color:hsl(var(--muted-foreground));display:block;margin-bottom:.75rem;">{esc(ct['followUs'])}</span>
-            <div class="social-row">{social}</div>
+            {follow_block}
           </div>
         </div>
       </div>
