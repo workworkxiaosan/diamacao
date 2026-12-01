@@ -4,20 +4,20 @@
 
 ## 結構
 
-- `content.json` — 全部網站內容的唯一母本（5 語言、新聞、出海政策、架構成員、夥伴鏈接）。**更新內容只改這裡**。語言 dict 一律為 {zh-TW, zh-CN, en, pt, fr, es} 六鍵（fr 緊跟 pt，es 殿後）。
+- `content.json` — 全部網站內容的唯一母本（6 語言、新聞、出海政策、架構成員、夥伴鏈接）。**更新內容只改這裡**。語言 dict 一律為 {zh-TW, zh-CN, en, pt, fr, es} 六鍵（fr 緊跟 pt，es 殿後）。
 - `build.py` — 讀 `content.json` 生成靜態頁面到 `dist/`（含 `dist/CNAME` = www.diamacao.com）。語言目錄：繁中在根目錄，其他在 `zh-CN/`、`en/`、`pt/`、`fr/`、`es/`。
 - `make_assets.py` — 由 `assets/img/src-logo.png`（新版純藍線稿透明底 LOGO）生成 logo 變體/favicon/hero-bg/og-cover（一次性，換 LOGO 才需重跑）。
-- `make_hero_video.py` — 生成首頁 hero 10s 無縫循環動態背景（白底淺色版科幻電路：走線+流動光脈衝+漂移粒子+掃描帶，T=10s 周期化保證首尾銜接）：輸出 `hero-loop.mp4`（H.264）/`hero-loop.webm`（VP9），並把首幀覆蓋 `hero-bg.webp` 作 poster/降級圖。**注意執行順序：先 make_assets.py 後 make_hero_video.py**（後者覆蓋 hero-bg.webp）；依賴 ffmpeg。hero 為白底黑字（`.hero` color 深藍黑，`.hero-video` z-index 0，`::before` 白紗罩 z-index 1，內容 z-index 2；`.hero .btn-glass` 已適配淺底；main.js 尊重 prefers-reduced-motion 暫停播放）。hero 副標題支持 `\n` 手動斷行（build.py 渲染時轉 `<br class="desktop-br">`，**手機 <768px 自動隱藏**避免強制斷行破版，meta description 自動去除換行；5 語言均固定兩行：…出海平台，/助力澳門經濟適度多元發展。）。hero 主標題（2026-10-17 起）：「數字引領-拼船出海-澳門啟航」（en/pt 用「·」分隔）。首頁數據帶第二格為「首批經澳門出海對接企業 120+」（2026-10-16）。hero h1 與副標題均設 `text-wrap: balance`（防手機孤字）。
+- `make_hero_video.py` — 生成首頁 hero 10s 無縫循環動態背景（白底淺色版科幻電路：走線+流動光脈衝+漂移粒子+掃描帶，T=10s 周期化保證首尾銜接）：輸出 `hero-loop.mp4`（H.264）/`hero-loop.webm`（VP9），並把首幀覆蓋 `hero-bg.webp` 作 poster/降級圖。**注意執行順序：先 make_assets.py 後 make_hero_video.py**（後者覆蓋 hero-bg.webp）；依賴 ffmpeg。hero 為白底黑字（`.hero` color 深藍黑，`.hero-video` z-index 0，`::before` 白紗罩 z-index 1，內容 z-index 2；`.hero .btn-glass` 已適配淺底；main.js 尊重 prefers-reduced-motion 暫停播放）。hero 副標題支持 `\n` 手動斷行（build.py 渲染時轉 `<br class="desktop-br">`，**手機 <768px 自動隱藏**避免強制斷行破版，meta description 自動去除換行；6 語言均固定兩行：…出海平台，/助力澳門經濟適度多元發展。）。hero 主標題（2026-10-17 起）：「數字引領-拼船出海-澳門啟航」（en/pt 用「·」分隔）。首頁數據帶第二格為「首批經澳門出海對接企業 120+」（2026-10-16）。hero h1 與副標題均設 `text-wrap: balance`（防手機孤字）。
 - `assets/` — 源頭樣式/腳本/圖片，`build.py` 會拷貝進 `dist/`。`logo-mark.png` 為芯片圖標（頁頭/hero），`logo.png` 為含中英文名全版，`og-cover.jpg` 為社交分享圖（1200×630，深藍底，由 make_assets.py 生成）；成員頭像在 `assets/img/members/{president,chair}.webp`（480×480 正方形，圓形裁切顯示 `.member-photo`）。
-- `dist/` — 生成物，**不要手改**，已被 .gitignore 忽略。自動生成 `robots.txt`、`sitemap.xml`（含 5 語言 hreflang）、`404.html`。
+- `dist/` — 生成物，**不要手改**，已被 .gitignore 忽略。自動生成 `robots.txt`、`sitemap.xml`（含 6 語言 hreflang）、`404.html`。
 
 ## 更新流程
 
 1. 改 `content.json`：
-   - 加新聞 = 在 `news` 數組加一條（`date/slug/category/title/excerpt/source/body` 4 語言，`source.url` 為原文媒體鏈接），詳情頁 `news/{slug}.html` 自動生成，列表與首頁「最新動態」按 date 降序自動更新。
-   - 加出海政策 = 在 `policies` 數組加一條（`date/region/issuer/title/summary/url` 4 語言），region 四選一：`national`（國家政策）、`gba`（大灣區與橫琴）、`macao`（澳門平台）、`global`（重點海外市場）。
-   - 架構成員 = `members` 數組（`initial/name/role/bio` 4 語言，`initial` 為頭像單字；可選 `photo` 指向 `assets/img/members/*.webp`，有照片則顯示圓形真人頭像）；組織機關三會描述在 `org` 數組（源自律章程，勿隨意改動）。成員頁無「名單陸續公佈」備註（2026-10-16 按用戶指示刪除，勿加回）。現任 4 人全部配真人頭像：president.webp（黃家倫）、chair.webp（楊誠）、supervisor.webp（高明監事長）、secretary.webp（宋薇秘書長）；高明（澳大工商管理哲學博士、澳門博士翻譯 BOSS Translation 董事總經理、第七屆「粵港澳大灣區傑出青年企業家」，2026-10-17 用戶更新）與宋薇（澳城大應用心理學博士、鳳凰衛視澳門站/羊城晚報澳門站/鏡海僑報總編輯、前中央人民廣播電台主持人）簡介均為用戶確認正式版（2026-10-16）。協會宗旨（about.purpose，2026-10-16 更新）：「秉持愛國愛澳精神，推動數字經濟發展與多元產業融合；『聚人才、促轉化、育新智、聯世界』；主動服務國家『國際循環』發展大局，助力中華民族偉大復興。」
-   - 合作夥伴 = `partners` 數組；LOGO 放 `assets/img/partners/partner{N}.webp`（N=順序號，無 LOGO 自動只顯示文字卡）。
+   - 加新聞 = 在 `news` 數組加一條（`date/slug/category/title/excerpt/source/body` 6 語言，`source.url` 為原文媒體鏈接），詳情頁 `news/{slug}.html` 自動生成，列表與首頁「最新動態」按 date 降序自動更新。
+   - 加出海政策 = 在 `policies` 數組加一條（`date/region/issuer/title/summary/url` 6 語言），region 四選一：`national`（國家政策）、`gba`（大灣區與橫琴）、`macao`（澳門平台）、`global`（重點海外市場）。
+   - 架構成員 = `members` 數組（`initial/name/role/bio` 6 語言，`initial` 為頭像單字；可選 `photo` 指向 `assets/img/members/*.webp`，有照片則顯示圓形真人頭像）；組織機關三會描述在 `org` 數組（源自律章程，勿隨意改動）。成員頁無「名單陸續公佈」備註（2026-10-16 按用戶指示刪除，勿加回）。現任 4 人全部配真人頭像：president.webp（黃家倫）、chair.webp（楊誠）、supervisor.webp（高明監事長）、secretary.webp（宋薇秘書長）；高明（澳大工商管理哲學博士、澳門博士翻譯 BOSS Translation 董事總經理、第七屆「粵港澳大灣區傑出青年企業家」，2026-10-17 用戶更新）與宋薇（澳城大應用心理學博士、鳳凰衛視澳門站/羊城晚報澳門站/鏡海僑報總編輯、前中央人民廣播電台主持人）簡介均為用戶確認正式版（2026-10-16）。協會宗旨（about.purpose，2026-10-16 更新）：「秉持愛國愛澳精神，推動數字經濟發展與多元產業融合；『聚人才、促轉化、育新智、聯世界』；主動服務國家『國際循環』發展大局，助力中華民族偉大復興。」
+   - 合作夥伴 = `partners` 數組；LOGO 放 `assets/img/partners/partner{N}.webp`（N=順序號，無 LOGO 自動只顯示文字卡）。href 為 `#` 的夥伴（無官網）渲染為純展示 `<div>` 卡片而非死鏈（2026-12-01）。
 2. `python3 build.py`。
 3. `git add -A && git commit -m "..." && git push`。
 4. GitHub Actions 自動構建部署（`.github/workflows/deploy.yml`），約 1 分鐘後線上生效。
@@ -25,22 +25,22 @@
 ## 監控與安全
 
 - `monitor.py`（2026-10-23 新增，僅標準庫）：`python3 monitor.py` 對線上站做 23 項檢查——DNS 是否仍指向 GitHub Pages 四 IP、www/裸域 TLS 證書驗證與到期天數（<30 天 WARN）、裸域 301 跳轉、16 個關鍵頁面 HTTP 200（2026-11-14 起含 /es/ 與 /llms.txt）、首頁關鍵內容標記（防篡改/部署異常）、HSTS 標頭觀察。FAIL 任一項 exit 1。每日 08:37 由 cron 定時巡查，異常時按網絡安全工程師角色排查修復。
-- 安全現狀（2026-10-23 首輪審計）：全站 56 頁無失效內部鏈接；所有 `target="_blank"` 均帶 `rel="noopener"`；證書鏈完整（Let's Encrypt，GitHub 四邊緣節點逐一驗證）。**GitHub Pages 不支援自訂安全標頭**（HSTS/CSP/X-Frame-Options 需前置 CDN 如 Cloudflare 才能啟用，未啟用前置 CDN 前 monitor.py 對 HSTS 恆報 WARN，屬預期）。
+- 安全現狀（2026-10-23 首輪審計）：全站 87 頁無失效內部鏈接（2026-12-01 複查）；所有 `target="_blank"` 均帶 `rel="noopener"`；證書鏈完整（Let's Encrypt，GitHub 四邊緣節點逐一驗證）。**GitHub Pages 不支援自訂安全標頭**（HSTS/CSP/X-Frame-Options 需前置 CDN 如 Cloudflare 才能啟用，未啟用前置 CDN 前 monitor.py 對 HSTS 恆報 WARN，屬預期）。
 - 外鏈 http:// 保留屬刻意：coios-ai.com、zhongshengindustry.com、customs.gov.cn 的 https 實測不可達，保留 http 避免死鏈；mofcom/news.cn 已於 2026-10-23 升級 https。新增外鏈時優先用 https 並實測。
 
 ## 關鍵事實
 
 - 頁面共 8 個（`PAGES`）：index/about/members/news/policy/services/partners/contact。無 research/projects/publications/insights（與 MFTEDA 不同）；社評類稿件可作 `news` 條目（category 如「社評」）。
-- `services` 頁（2026-10-15 新增，出海護航）：內容在 content.json 頂層 `escort` 對象（s1 行業數據帶 / s2 澳門前中後台 / s3 出海之難流程鏈+痛點卡 / s4 一站式護航三大服務+六大支撐+海易通達支持信息），全部 5 語言；樣式 `.escort-*` 在 style.css 尾部；首頁有宣傳帶 `.escort-band`（i18n home.escort*）。支持單位聯繫方式（韓女士電話、nexmatrixs.com）寫在 `escort.s4.support`。
+- `services` 頁（2026-10-15 新增，出海護航）：內容在 content.json 頂層 `escort` 對象（s1 行業數據帶 / s2 澳門前中後台 / s3 出海之難流程鏈+痛點卡 / s4 一站式護航三大服務+六大支撐+海易通達支持信息），全部 6 語言；樣式 `.escort-*` 在 style.css 尾部；首頁有宣傳帶 `.escort-band`（i18n home.escort*）。支持單位聯繫方式（韓女士電話、nexmatrixs.com）寫在 `escort.s4.support`。
 - 協會事實（源自《澳門特區公報》2026-02-25 第8期第二組）：2026-02-06 經認證文書設立（私人公證員周成俊，存檔編號 3/2026）；葡文名 Associação de Inovação Digital de Macau，英文名 Macao Digital Innovation Association；註冊會址澳門何老桂巷5號（**僅存檔**）；非牟利團體；組織機關 = 會員大會/理事會/監事會（任期三年）。**成立日期與註冊/刊憲信息僅存檔於此內部文檔，官網一律不顯示**（用戶 2026-10-15 指示：content.json 不得出現成立日期、公報/公證相關內容，每週 cron 更新也不得收錄此類新聞）。**官網聯繫地址（2026-10-16 起，用戶指示）**：澳門湖畔南街中國與葡語國家商貿合作服務平台綜合體辦公樓B1 1-1（en: Unit 1-1, B1, Office Building of the Complex of Commerce and Trade Co-operation Platform for China and Portuguese-speaking Countries, Rua Sul de Entre Lagos, Macao；pt 對應 Edifício de Escritórios do Complexo da Plataforma de Serviços…；譯名依招商局/IPIM 官網官方寫法）。
 - 已核實成員（4 人，2026-10-16 齊備頭像）：會長黃家倫（澳門立法會議員、廣東省政協委員、澳門直播協會創會會長；簡介含「科技成果轉化服務」，2026-10-17 用戶更新）、理事長楊誠（MFTEDA 會長、廣州大學統計學博士後、澳門科技大學工商管理博士、專業財富管理師CFMP；簡介末句「全面負責協會的會務工作和會員的招募。」2026-10-16 用戶指示補入）、監事長高明、秘書長宋薇。區塊標題 leadersTitle 為「領導架構」。楊誠/高明/宋薇姓名帶博士銜（zh 後綴「博士」，en「Dr.」、pt 宋薇「Dra.」、fr「Dr」/宋薇「Dre」無句點前綴；es 同 en 用「Dr.」/「Dra.」帶句點前綴），build.py `member_name_html()` 自動拆出 `<span class="name-title">`（前留空格、字號 .95rem ≈ 小兩級，2026-10-16 用戶指示）；content.json 的 name 字段保持連寫（如「楊誠博士」），勿手動加空格。
 - 版式規範（2026-10-16 設計修訂）：內頁 `.page-hero` padding 上下 4/3rem（桌面 5/3.5rem），且 `.page-hero + .section-spacing` padding-top 收至 3/3.5rem（消除頁首下大片空白帶）；body line-height 1.65；`.partner-logo` 高 4rem；頁頭語言下拉與手機選單按鈕帶 `aria-expanded`（main.js 同步；抽屜內語言列表恆展開恆 true）。導航約定（2026-11-01）：`.main-nav a` 已設 `white-space: nowrap`；**新增語言或改導航文案時，桌面 ≥1024px 必須單行放下 8 個項目**，fr/pt/es 等長文語言導航標籤用單詞短形式（fr「À propos」「Politiques」、pt「Políticas」「Acompanhamento」、es「Asociación」「Gobernanza」「Go-Global」「Socios」），完整名稱留在頁面標題。hero 副標題 `\n` 轉 `<br class="desktop-br">` 時非中文語言前面補一個空格（build.py render_index 處理），避免手機隱藏 br 後逗號與下字黏連。
-- 新聞目前 6 條（2026-04-15 京澳通洽會、2026-04-15 海淀區代表團訪招商局、2026-05-28 巴黎簽約、2026-10-22 MIF 七項合作協議〔珠海網 hizh.cn〕、2026-11-03 中關村科學城京澳科創交流會〔人民日報客戶端 peopleapp.com，2026-11-10 用戶指定；原始稿 ncsti.gov.cn〕、2026-11-04 京港澳青年科學家大會與中關村科學城公司簽合作備忘錄〔海淀區委 hdqw.bjhd.gov.cn〕），全部附媒體原文鏈接；政策 14 條（國家6/大灣區2/澳門4/海外市場2，最新 2026-11-26 商務部《服務貿易發展「十五五」規劃》），URL 均已核實。首頁數據帶首格為「6 重點工作領域」（對應 focus_cards 六項，勿改回成立年份）。
+- 新聞目前 6 條（2026-04-15 京澳通洽會、2026-04-15 海淀區代表團訪招商局、2026-05-28 巴黎簽約、2026-10-22 MIF 七項合作協議〔珠海網 hizh.cn〕、2026-11-03 中關村科學城京澳科創交流會〔人民日報客戶端 peopleapp.com，2026-11-10 用戶指定；原始稿 ncsti.gov.cn〕、2026-11-04 京港澳青年科學家大會與中關村科學城公司簽合作備忘錄〔海淀區委 hdqw.bjhd.gov.cn〕），全部附媒體原文鏈接；政策 14 條（國家6/大灣區2/澳門4/海外市場2，最新 2026-11-26 商務部《服務貿易發展「十五五」規劃》），URL 均已核實。首頁數據帶首格為「6 重點工作領域」（對應 focus_cards 六項，勿改回成立年份）；第四格「服務語言」2026-12-01 起為 6+（配合 es 上線）。
 - 每頁自動帶 canonical / Open Graph / Twitter Card 標籤，首頁帶 Organization JSON-LD。`site_url` = https://www.diamacao.com（換域名時改它 + build.py 的 CNAME/robots）。
 - 域名 `diamacao.com`：A 記錄指向 GitHub Pages（185.199.108.153/109.153/110.153/111.153），`www` CNAME → workworkxiaosan.github.io；DNS 在 Hostinger（API 管理，域名 2029-10-14 到期）。
 - GitHub 倉庫：`workworkxiaosan/diamacao`。
 - 默認語言繁中在根路徑（如 `/about.html`）。
-- 聯繫郵箱 `info@diamacao.com` 為佔位（Hostinger 郵局開通後可直接使用；社交鏈接 FB/LinkedIn/IG 暫為 `#`，待協會官方賬號開通後填入 `social`）。
+- 聯繫郵箱 `info@diamacao.com` 為佔位（Hostinger 郵局開通後可直接使用）。**社交鏈接為 `#` 時不渲染圖標**（頁尾/聯繫頁，2026-12-01 每月矯正，與 MFTEDA 約定一致；聯繫頁「關注我們」標籤隨空列表一併隱藏），賬號開通後填入 `social` 即自動恢復並進入 sameAs。
 - 聯繫表單為前端演示，未接後端；如需真正收集留言可接 Formspree 等服務。
 - 繁簡校對規範：繁體用港澳寫法（「平台/了解/群體」的 台/了/群 均為正字，勿改作 臺/瞭/羣）；機構名按語言版本書寫（zh-CN 頁 og:site_name 用簡體「澳门数字创新协会」）。
 - 法語（fr，2026-10-17 新增第 5 語種）：歐洲標準法語、國際組織公文風格；固定譯名——協會 Association d'Innovation Numérique de Macao（頂層鍵 site_name_fr）；出海 internationalisation、出海平台 plateforme d'internationalisation、出海護航 accompagnement à l'internationalisation、拼船出海 s'internationaliser ensemble（hero 主標題用「·」分隔，同 en/pt）；會長 Président／理事長 Président du Conseil d'administration／監事長 Président du Conseil de surveillance／秘書長 Secrétaire générale；立法會議員 Député à l'Assemblée législative de la RAS de Macao；廣東省政協委員 Membre du Comité provincial du Guangdong de la CCPPC；人名沿用 en 拼寫、銜 Dr/Dre（無句點）。法語標點用普通空格（禁 nbsp），引號用 « »。英文「出海護航」統一作 Go-Global Support Program（不用 escort）。葡語為歐葡行前 AO90 正字（activamente、Direcção 等帶 c，與澳門官方機構名一致），數量級用長級差制（bilião=10¹²、mil milhões=10⁹）。build.py 的 `render_index` meta description 對非中文語言以空格接合 `\n`（zh 直接相接）。往後新增內聯多語言字典必須一次寫齊 6 語言，否則 KeyError。
