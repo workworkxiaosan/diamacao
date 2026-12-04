@@ -10,6 +10,11 @@ DIA 澳門數字創新協會官網靜態站生成器（自 MFTEDA 架構遷移�
 """
 import json, html, os, shutil
 
+try:
+    from PIL import Image
+except ImportError:
+    Image = None
+
 ROOT = os.path.dirname(os.path.abspath(__file__))
 DIST = os.path.join(ROOT, 'dist')
 C = json.load(open(os.path.join(ROOT, 'content.json'), encoding='utf-8'))
@@ -17,6 +22,16 @@ I18N = C['i18n']
 LANGS = [l['code'] for l in C['languages']]
 DEFAULT = C['default_lang']
 PAGES = ['index', 'about', 'members', 'news', 'policy', 'services', 'partners', 'contact']
+
+def news_img_meta(file):
+    """讀取新聞配圖尺寸（file='img/news/x.webp'），PIL 缺失或讀取失敗回 None。"""
+    if Image is None:
+        return None
+    try:
+        with Image.open(os.path.join(ROOT, 'assets', file)) as im:
+            return im.size
+    except OSError:
+        return None
 
 def esc(s): return html.escape(str(s), quote=True)
 
@@ -544,8 +559,16 @@ def render_news_article(lang, a):
         for im in figures.get(idx, []):
             cap = im['caption'][lang]
             src = '../' + asset(im['file'], lang)
-            body_html += (f'<figure class="article-figure">'
-                          f'<img src="{src}" alt="{esc(cap)}" loading="lazy">'
+            cls = 'article-figure'
+            attrs = ''
+            meta = news_img_meta(im['file'])
+            if meta:
+                w, h = meta
+                attrs = f' width="{w}" height="{h}"'
+                if h > w * 1.15:
+                    cls += ' portrait'
+            body_html += (f'<figure class="{cls}">'
+                          f'<img src="{src}" alt="{esc(cap)}" loading="lazy"{attrs}>'
                           f'<figcaption>{esc(cap)}</figcaption></figure>')
     src_name = a['source']['name'][lang]
     quoted = f'《{src_name}》' if lang.startswith('zh') else src_name
