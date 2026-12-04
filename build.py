@@ -315,12 +315,16 @@ def page_hero(lang, section):
 
 def news_card(lang, a):
     ins = I18N[lang]['news']
-    thumb = ''
     if a.get('image'):
-        thumb = (f'<a class="news-card-thumb" href="news/{a["slug"]}.html" aria-label="{esc(a["title"][lang])}">'
-                 f'<img src="{asset(a["image"], lang)}" alt="{esc(a["title"][lang])}" loading="lazy"></a>')
+        cls = 'news-thumb'
+        cover = f'<img src="{asset(a["image"], lang)}" alt="{esc(a["title"][lang])}" loading="lazy">'
+    else:
+        cls = 'news-thumb logo-fallback'
+        cover = f'<img src="{asset("img/logo-mark.png", lang)}" alt="{esc(a["title"][lang])}" loading="lazy">'
+    thumb = f'<a class="{cls}" href="news/{a["slug"]}.html" tabindex="-1" aria-hidden="true">{cover}</a>'
     return f'''
       <div class="institutional-card insight-card reveal">
+        {thumb}
         <div class="insight-meta">
           <span class="badge">{esc(a['category'][lang])}</span>
           <span class="date">{icon('calendar')}{a['date']}</span>
@@ -328,10 +332,7 @@ def news_card(lang, a):
         </div>
         <h3>{esc(a['title'][lang])}</h3>
         <p>{esc(a['excerpt'][lang])}</p>
-        <div class="news-card-foot">
-          <a class="read-more" href="news/{a['slug']}.html">{esc(ins['readMore'])}{icon('arrow')}</a>
-          {thumb}
-        </div>
+        <a class="read-more" href="news/{a['slug']}.html">{esc(ins['readMore'])}{icon('arrow')}</a>
       </div>'''
 
 def policy_card(lang, p):

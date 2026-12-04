@@ -455,11 +455,13 @@ textarea { resize: vertical; min-height: 6rem; }
   .escort-flow-arrow { transform: rotate(90deg); }
 }
 
-/* 新聞卡片縮略圖（閱讀更多右旁）與文章配圖（2026-12-05） */
-.news-card-foot { display:flex; justify-content:space-between; align-items:center; gap:1rem; }
-.news-card-thumb { display:block; flex-shrink:0; }
-.news-card-thumb img { width:92px; height:66px; object-fit:cover; border-radius:10px; display:block; transition:transform .2s ease; }
-.news-card-thumb:hover img { transform:scale(1.05); }
+/* 新聞卡片封面（卡頂 16:9，MFTEDA 式）與文章配圖（2026-12-05） */
+.news-thumb { display:block; margin:-1.5rem -1.5rem 1.25rem; aspect-ratio:16/9; overflow:hidden; background:hsl(var(--muted-foreground)/.08); border-radius:var(--radius) var(--radius) 0 0; }
+.news-thumb img { width:100%; height:100%; object-fit:cover; display:block; transition:transform .4s cubic-bezier(.4,0,.2,1); }
+.institutional-card:hover .news-thumb img { transform:scale(1.04); }
+.news-thumb.logo-fallback { background:hsl(var(--accent)); }
+.news-thumb.logo-fallback img { object-fit:contain; padding:1.75rem; }
+@media (max-width:767px) { .news-thumb { margin-bottom:1rem; } }
 .article-figure { margin:1.75rem auto; }
 .article-figure img { width:100%; height:auto; border-radius:12px; display:block; }
 .article-figure.portrait { max-width:440px; }
