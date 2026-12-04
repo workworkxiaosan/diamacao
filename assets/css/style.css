@@ -454,3 +454,12 @@ textarea { resize: vertical; min-height: 6rem; }
   .escort-tier { flex-direction: column; align-items: stretch; text-align: center; }
   .escort-flow-arrow { transform: rotate(90deg); }
 }
+
+/* 新聞卡片縮略圖（閱讀更多右旁）與文章配圖（2026-12-05） */
+.news-card-foot { display:flex; justify-content:space-between; align-items:center; gap:1rem; }
+.news-card-thumb { display:block; flex-shrink:0; }
+.news-card-thumb img { width:92px; height:66px; object-fit:cover; border-radius:10px; display:block; transition:transform .2s ease; }
+.news-card-thumb:hover img { transform:scale(1.05); }
+.article-figure { margin:1.75rem 0; }
+.article-figure img { width:100%; border-radius:12px; display:block; }
+.article-figure figcaption { font-size:.85rem; color:hsl(var(--muted-foreground)); text-align:center; margin-top:.5rem; line-height:1.5; }

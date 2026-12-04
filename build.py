@@ -300,6 +300,10 @@ def page_hero(lang, section):
 
 def news_card(lang, a):
     ins = I18N[lang]['news']
+    thumb = ''
+    if a.get('image'):
+        thumb = (f'<a class="news-card-thumb" href="news/{a["slug"]}.html" aria-label="{esc(a["title"][lang])}">'
+                 f'<img src="{asset(a["image"], lang)}" alt="{esc(a["title"][lang])}" loading="lazy"></a>')
     return f'''
       <div class="institutional-card insight-card reveal">
         <div class="insight-meta">
@@ -309,7 +313,10 @@ def news_card(lang, a):
         </div>
         <h3>{esc(a['title'][lang])}</h3>
         <p>{esc(a['excerpt'][lang])}</p>
-        <a class="read-more" href="news/{a['slug']}.html">{esc(ins['readMore'])}{icon('arrow')}</a>
+        <div class="news-card-foot">
+          <a class="read-more" href="news/{a['slug']}.html">{esc(ins['readMore'])}{icon('arrow')}</a>
+          {thumb}
+        </div>
       </div>'''
 
 def policy_card(lang, p):
@@ -528,9 +535,18 @@ def render_news(lang):
 
 def render_news_article(lang, a):
     nw = I18N[lang]['news']
-    body_html = ''.join(
-        f'<p style="line-height:1.875;margin-bottom:1.25rem;color:hsl(var(--foreground));">{esc(para)}</p>'
-        for para in a['body'][lang])
+    figures = {}
+    for im in a.get('images', []):
+        figures.setdefault(im['after'], []).append(im)
+    body_html = ''
+    for idx, para in enumerate(a['body'][lang], 1):
+        body_html += f'<p style="line-height:1.875;margin-bottom:1.25rem;color:hsl(var(--foreground));">{esc(para)}</p>'
+        for im in figures.get(idx, []):
+            cap = im['caption'][lang]
+            src = '../' + asset(im['file'], lang)
+            body_html += (f'<figure class="article-figure">'
+                          f'<img src="{src}" alt="{esc(cap)}" loading="lazy">'
+                          f'<figcaption>{esc(cap)}</figcaption></figure>')
     src_name = a['source']['name'][lang]
     quoted = f'《{src_name}》' if lang.startswith('zh') else src_name
     source_html = f'''<div class="article-source">
@@ -560,8 +576,11 @@ def render_news_article(lang, a):
     </div>
   </div>
 </section>'''
+    og_image = None
+    if a.get('image'):
+        og_image = C.get('site_url', 'https://www.diamacao.com').rstrip('/') + '/assets/' + a['image']
     return page_shell('news', lang, a['title'][lang], a['excerpt'][lang], body,
-                      depth=1, url_path=f'news/{a["slug"]}', article=a)
+                      depth=1, url_path=f'news/{a["slug"]}', article=a, og_image=og_image)
 
 # ---------------- 出海政策 ----------------
 def render_policy(lang):
