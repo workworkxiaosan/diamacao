@@ -40,7 +40,7 @@ We would like to propose a reciprocal link between our websites (partners/resour
 
 Best regards,
 Macao Digital Innovation Association
-info@diamacao.com
+diamacao@126.com
 ```
 
 ### Português
@@ -53,7 +53,7 @@ Gostaríamos de propor uma ligação recíproca entre os nossos sítios web (pá
 
 Com os melhores cumprimentos,
 Associação de Inovação Digital de Macau
-info@diamacao.com
+diamacao@126.com
 ```
 
 ### Español
@@ -66,7 +66,7 @@ Nos gustaría proponer un enlace recíproco entre nuestros sitios web (páginas 
 
 Atentamente,
 Asociación de Innovación Digital de Macao
-info@diamacao.com
+diamacao@126.com
 ```
 
 ### Français
@@ -79,7 +79,7 @@ Nous vous proposons un échange de liens entre nos sites (pages partenaires) et 
 
 Cordialement,
 Association d'Innovation Numérique de Macao
-info@diamacao.com
+diamacao@126.com
 ```
 
 ## C. 對方同意後的落地操作

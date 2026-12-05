@@ -906,7 +906,7 @@ def build():
                      ('news', 'Association news'),
                      ('policy', 'Go-global policies — China, Greater Bay Area/Hengqin, Macao, overseas markets'),
                      ('partners', 'Partner organisations'),
-                     ('contact', 'Contact — info@diamacao.com')]:
+                     ('contact', 'Contact — diamacao@126.com')]:
         llms.append(f'- [{label}]({site_url}/en/{p}.html)')
     llms += ['', '## Latest news', '']
     for a in sorted(C['news'], key=lambda x: x['date'], reverse=True)[:3]:

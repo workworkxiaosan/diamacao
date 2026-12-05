@@ -21,7 +21,7 @@ The Macao Digital Innovation Association (DIA) is a non-profit association based
 Our Go-Global Support Program covers entity incorporation, compliance, cross-border settlement, market matchmaking, talent training, product certification and intellectual property support.
 
 Official website (6 languages): https://www.diamacao.com
-Contact: info@diamacao.com
+Contact: diamacao@126.com
 ```
 
 - 語言補充：LinkedIn 允許為主頁添加多語言版本，可加葡語（Associação de Inovação Digital de Macau）與西語（Asociación de Innovación Digital de Macao）名稱與簡介。

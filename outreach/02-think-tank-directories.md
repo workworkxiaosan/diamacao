@@ -17,7 +17,7 @@ Type: Non-profit, policy-oriented association (think tank-type organisation)
 Country/Region: Macao SAR, China
 Founded: 2026
 Website: https://www.diamacao.com (available in Chinese, English, Portuguese, French and Spanish)
-Contact: info@diamacao.com
+Contact: diamacao@126.com
 
 Profile (120 words):
 The Macao Digital Innovation Association (DIA) is a non-profit association based in Macao SAR, China. It promotes the integration of digital technologies with Macao's diversifying industries and operates a one-stop Go-Global Support Program for enterprises entering international markets. DIA's work spans digital economy policy monitoring, cross-border matchmaking, and China–Portuguese-speaking Countries cooperation, with a particular focus on Portuguese-, Spanish- and French-speaking markets and Belt and Road partner countries. Its activities include policy briefings on China's outward investment and digital trade rules, enterprise matchmaking events (including at the Macao International Trade and Investment Fair), and Beijing–Macao science and technology cooperation exchanges co-organised with Zhongguancun Science City.

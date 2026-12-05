@@ -41,7 +41,7 @@
 - 域名 `diamacao.com`：A 記錄指向 GitHub Pages（185.199.108.153/109.153/110.153/111.153），`www` CNAME → workworkxiaosan.github.io；DNS 在 Hostinger（API 管理，域名 2029-10-14 到期）。
 - GitHub 倉庫：`workworkxiaosan/diamacao`。
 - 默認語言繁中在根路徑（如 `/about.html`）。
-- 聯繫郵箱 `info@diamacao.com` 為佔位（Hostinger 郵局開通後可直接使用）。**社交鏈接為 `#` 時不渲染圖標**（頁尾/聯繫頁，2026-12-01 每月矯正，與 MFTEDA 約定一致；聯繫頁「關注我們」標籤隨空列表一併隱藏），賬號開通後填入 `social` 即自動恢復並進入 sameAs。
+- 聯繫郵箱為 `diamacao@126.com`（2026-12-06 用戶指定，取代原佔位 info@diamacao.com）。**社交鏈接為 `#` 時不渲染圖標**（頁尾/聯繫頁，2026-12-01 每月矯正，與 MFTEDA 約定一致；聯繫頁「關注我們」標籤隨空列表一併隱藏），賬號開通後填入 `social` 即自動恢復並進入 sameAs。
 - 聯繫表單為前端演示，未接後端；如需真正收集留言可接 Formspree 等服務。
 - 繁簡校對規範：繁體用港澳寫法（「平台/了解/群體」的 台/了/群 均為正字，勿改作 臺/瞭/羣）；機構名按語言版本書寫（zh-CN 頁 og:site_name 用簡體「澳门数字创新协会」）。
 - 法語（fr，2026-10-17 新增第 5 語種）：歐洲標準法語、國際組織公文風格；固定譯名——協會 Association d'Innovation Numérique de Macao（頂層鍵 site_name_fr）；出海 internationalisation、出海平台 plateforme d'internationalisation、出海護航 accompagnement à l'internationalisation、拼船出海 s'internationaliser ensemble（hero 主標題用「·」分隔，同 en/pt）；會長 Président／理事長 Président du Conseil d'administration／監事長 Président du Conseil de surveillance／秘書長 Secrétaire générale；立法會議員 Député à l'Assemblée législative de la RAS de Macao；廣東省政協委員 Membre du Comité provincial du Guangdong de la CCPPC；人名沿用 en 拼寫、銜 Dr/Dre（無句點）。法語標點用普通空格（禁 nbsp），引號用 « »。英文「出海護航」統一作 Go-Global Support Program（不用 escort）。葡語為歐葡行前 AO90 正字（activamente、Direcção 等帶 c，與澳門官方機構名一致），數量級用長級差制（bilião=10¹²、mil milhões=10⁹）。build.py 的 `render_index` meta description 對非中文語言以空格接合 `\n`（zh 直接相接）。往後新增內聯多語言字典必須一次寫齊 6 語言，否則 KeyError。
